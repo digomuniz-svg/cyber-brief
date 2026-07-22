@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0a0f;
+  --foreground: #e0e0e0;
+  --neon-green: #00ff41;
+  --neon-cyan: #00d4ff;
+  --neon-purple: #b300ff;
+  --cyber-red: #ff003c;
+  --cyber-yellow: #ffe600;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), monospace;
+}
+
+/* Scan lines effect */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 255, 65, 0.015) 2px,
+    rgba(0, 255, 65, 0.015) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+::-webkit-scrollbar-thumb {
+  background: #00ff41;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00d4ff;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(0, 255, 65, 0.3);
+  color: #ffffff;
+}
+
+/* Glow animations */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 5px rgba(0, 255, 65, 0.3), 0 0 10px rgba(0, 255, 65, 0.1); }
+  50% { box-shadow: 0 0 10px rgba(0, 255, 65, 0.5), 0 0 20px rgba(0, 255, 65, 0.2); }
+}
+
+@keyframes text-flicker {
+  0% { opacity: 1; }
+  5% { opacity: 0.8; }
+  10% { opacity: 1; }
+  15% { opacity: 0.9; }
+  20% { opacity: 1; }
+  50% { opacity: 1; }
+  55% { opacity: 0.7; }
+  60% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.scan-line::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(0, 255, 65, 0.15);
+  animation: scan-line 4s linear infinite;
+  pointer-events: none;
+}
+
+/* Breaking news ticker */
+@keyframes ticker {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.ticker-track {
+  display: inline-block;
+  white-space: nowrap;
+  animation: ticker 30s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* Glitch text effect */
+@keyframes glitch {
+  0% { text-shadow: 2px 0 var(--neon-cyan), -2px 0 var(--neon-purple); }
+  25% { text-shadow: -2px 0 var(--neon-cyan), 2px 0 var(--neon-purple); }
+  50% { text-shadow: 2px 0 var(--neon-purple), -2px 0 var(--neon-cyan); }
+  75% { text-shadow: -2px 0 var(--neon-purple), 2px 0 var(--neon-cyan); }
+  100% { text-shadow: 2px 0 var(--neon-cyan), -2px 0 var(--neon-purple); }
+}
+
+.cyber-glitch {
+  animation: glitch 3s infinite;
+}
+
+/* Neon border glow */
+.neon-border {
+  border: 1px solid rgba(0, 255, 65, 0.3);
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* Card hover neon effect */
+.cyber-card {
+  border: 1px solid rgba(0, 255, 65, 0.15);
+  transition: all 0.3s ease;
+}
+
+.cyber-card:hover {
+  border-color: rgba(0, 255, 65, 0.5);
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.1), inset 0 0 15px rgba(0, 255, 65, 0.05);
+  transform: translateY(-2px);
+}
+
+/* Matrix rain divider */
+.matrix-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--neon-green), transparent);
+  opacity: 0.3;
+}
+
+/* Terminal prompt effect */
+.terminal-prompt::before {
+  content: ">";
+  color: var(--neon-green);
+  margin-right: 8px;
+  font-weight: bold;
+}

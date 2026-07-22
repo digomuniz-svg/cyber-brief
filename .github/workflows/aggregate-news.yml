@@ -1,0 +1,23 @@
+name: Aggregate News
+
+on:
+  schedule:
+    - cron: '0 */4 * * *'
+  workflow_dispatch:
+
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Vercel Cron API
+        env:
+          CRON_URL: ${{ vars.CRON_URL || 'https://cyberbrief.vercel.app/api/cron' }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "Error: CRON_SECRET not set"
+            exit 1
+          fi
+          curl -s -f \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "$CRON_URL" || exit 1
