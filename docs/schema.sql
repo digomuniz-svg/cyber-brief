@@ -29,6 +29,18 @@ CREATE POLICY "Articles are public for read" ON articles
 CREATE POLICY "Service role can insert articles" ON articles
   FOR INSERT WITH CHECK (true);
 
+-- Social tokens for X/Twitter OAuth 2.0 refresh token rotation
+CREATE TABLE IF NOT EXISTS social_tokens (
+  service TEXT PRIMARY KEY,
+  refresh_token TEXT NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT now()
+);
+
+ALTER TABLE social_tokens ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Service role can manage social_tokens" ON social_tokens
+  FOR ALL USING (true);
+
 -- Auto-update updated_at
 CREATE OR REPLACE FUNCTION update_updated_at()
 RETURNS TRIGGER AS $$

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { fetchAndProcessArticles } from '@/lib/rss'
+import { publishArticleToSocial } from '@/lib/social'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -19,6 +20,19 @@ export async function GET(request: Request) {
 
   try {
     const result = await fetchAndProcessArticles(limit)
+
+    const socialResults: { x: boolean; linkedin: boolean }[] = []
+    let socialCount = 0
+    for (const article of result.articles) {
+      if (socialCount >= 3) break
+      const socialResult = await publishArticleToSocial(article)
+      socialResults.push(socialResult)
+      if (socialResult.posted) {
+        socialCount++
+        await new Promise((r) => setTimeout(r, 2000))
+      }
+    }
+
     return NextResponse.json({
       success: true,
       inserted: result.inserted,
@@ -26,6 +40,7 @@ export async function GET(request: Request) {
       errors: result.errors.slice(0, 20),
       sources_processed: result.sources_processed,
       items_found: result.items_found,
+      social_posts: socialResults.length,
       limit,
       timestamp: new Date().toISOString(),
     })

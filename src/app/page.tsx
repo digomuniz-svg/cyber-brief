@@ -1,5 +1,6 @@
 import { supabase } from "@/lib/supabase";
 import { ArticleCard } from "@/components/ArticleCard";
+import { Newsletter } from "@/components/Newsletter";
 import { Article } from "@/lib/types";
 import { CATEGORIES, SITE_CONFIG } from "@/lib/constants";
 import Link from "next/link";
@@ -132,6 +133,11 @@ export default async function HomePage() {
             ))}
           </div>
         )}
+      </section>
+
+      {/* Newsletter */}
+      <section className="mb-10 max-w-md">
+        <Newsletter />
       </section>
 
       {/* Categories */}

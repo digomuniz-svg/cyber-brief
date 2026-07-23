@@ -28,4 +28,10 @@ export const SITE_CONFIG = {
   tagline: 'Your daily cybersecurity briefing — curated by AI',
   description: 'Cyber Brief aggregates the latest cybersecurity news from top sources, summarizes them with AI, and delivers concise briefings. Stay informed about vulnerabilities, breaches, malware, and threat intelligence.',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://cyberbrief.vercel.app',
+  social: {
+    linkedin: 'https://linkedin.com/company/rocyberbrief',
+    x: 'https://x.com/rocyberbrief',
+    x_follow: 'https://x.com/rocyberbrief',
+    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'contact@cyberbrief.com',
+  },
 }

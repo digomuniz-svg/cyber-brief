@@ -27,16 +27,18 @@ export async function fetchAndProcessArticles(limit: number = 10): Promise<{
   errors: string[]
   sources_processed: number
   items_found: number
+  articles: { id: string; title: string; slug: string; summary: string; category: string; tags: string[]; source_url: string; source_name: string }[]
 }> {
   let inserted = 0
   let skipped = 0
   const errors: string[] = []
   let sourcesProcessed = 0
   let totalItems = 0
+  const articles: { id: string; title: string; slug: string; summary: string; category: string; tags: string[]; source_url: string; source_name: string }[] = []
 
   const admin = getSupabaseAdmin()
   if (!admin) {
-    return { inserted, skipped, errors: ['Supabase not configured'], sources_processed: 0, items_found: 0 }
+    return { inserted, skipped, errors: ['Supabase not configured'], sources_processed: 0, items_found: 0, articles: [] }
   }
 
   for (const source of RSS_SOURCES) {
@@ -95,7 +97,7 @@ export async function fetchAndProcessArticles(limit: number = 10): Promise<{
 
         const pubDate = item.pubDate || item.isoDate || new Date().toISOString()
 
-        const { error: insertErr } = await admin.from('articles').insert({
+        const { data: insertedArticle, error: insertErr } = await admin.from('articles').insert({
           title,
           slug: finalSlug,
           summary: summarized.summary,
@@ -105,7 +107,7 @@ export async function fetchAndProcessArticles(limit: number = 10): Promise<{
           tags: summarized.tags,
           image_url: item.enclosure?.url || null,
           published_at: pubDate,
-        })
+        }).select('id, title, slug, summary, category, tags, source_url, source_name').single()
 
         if (insertErr) {
           errors.push(`${source.name}: insert error for "${title.slice(0, 50)}": ${insertErr.message}`)
@@ -113,6 +115,9 @@ export async function fetchAndProcessArticles(limit: number = 10): Promise<{
           continue
         }
 
+        if (insertedArticle) {
+          articles.push(insertedArticle)
+        }
         inserted++
       }
     } catch (error) {
@@ -120,5 +125,5 @@ export async function fetchAndProcessArticles(limit: number = 10): Promise<{
     }
   }
 
-  return { inserted, skipped, errors, sources_processed: sourcesProcessed, items_found: totalItems }
+  return { inserted, skipped, errors, sources_processed: sourcesProcessed, items_found: totalItems, articles }
 }

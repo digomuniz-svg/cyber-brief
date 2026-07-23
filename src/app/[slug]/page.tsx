@@ -1,5 +1,6 @@
 import { supabase } from "@/lib/supabase";
 import { Article } from "@/lib/types";
+import { Newsletter } from "@/components/Newsletter";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -124,6 +125,10 @@ export default async function ArticlePage({ params }: Props) {
         <p className="mt-1 text-xs text-zinc-700">
           This is an AI-generated summary. For complete details, read the original article.
         </p>
+      </div>
+
+      <div className="mb-10">
+        <Newsletter />
       </div>
 
       <div className="flex justify-center">

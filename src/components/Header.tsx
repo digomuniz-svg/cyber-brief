@@ -1,16 +1,14 @@
 'use client'
 
 import Link from 'next/link'
-import { SITE_CONFIG } from '@/lib/constants'
+import { Logo } from './Logo'
 
 export function Header() {
   return (
     <header className="border-b border-[#00ff41]/10 bg-[#0a0a0f]/90 backdrop-blur-sm sticky top-0 z-50">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <Link href="/" className="flex items-center gap-2 group">
-          <span className="text-lg font-bold tracking-wider text-[#00ff41] cyber-glitch">
-            {SITE_CONFIG.name}
-          </span>
+          <Logo />
         </Link>
         <nav className="flex items-center gap-1 text-xs uppercase tracking-widest">
           <Link
